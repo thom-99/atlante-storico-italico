@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -14 160 28" fill="none" stroke="#885528" stroke-width=".95">
+<g id="half">
+<path d="M0 9Q-14 -14 -31 -5C-42 2 -32 10 -27 5S-31 -2 -32 2M-78 0h41M-73 3h26M-15 3Q-24 0 -20 -6Q-15 -12 -9 -6"/>
+<path fill="#885528" d="M0 7Q-15 -4 -21 4Q-14 3 0 7M-38 0q-10 -10 -16 -4q9 -1 16 4M0 0q-4 -5 0 -12Z"/>
+<circle cx="-63" cy="-3" r="1"/>
+</g><use href="#half" transform="scale(-1 1)"/>
+<path d="M0 2l4 5 -4 5 -4 -5Z"/></svg>
+
