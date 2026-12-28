@@ -49,6 +49,7 @@ function draw(){
  let w=m.clientWidth,h=m.clientHeight,s=Math.min(w/1040,h/1190)*zoom
  let pt=([x,y])=>[w/2+(x-cx)*74*s,h/2-(y-cy)*100*s]
  let pos=p=>{let [x,y]=pt(p);return 'left:'+x+'px;top:'+y+'px'}
+ $('#italia').classList.toggle('away',cx!==12.4||cy!==41.94||zoom!==1)
  let groups=[],out=[]
  $('#soloCarta').setAttribute('aria-pressed',mapOnly)
  $('#soloCarta span').textContent=mapOnly?'Mostra eventi':'Nascondi eventi'
@@ -75,7 +76,7 @@ function draw(){
  Object.entries(places).filter(([n])=>baseNames.includes(n)).filter(([n])=>zoom>2||!['Cagliari','Aspromonte','Mentana','Custoza','Capaci','Fréjus','L’Aquila'].includes(n)).map(([n,p])=>label(n,p)).join('')+
  groups.map(({x,y,items:a})=>{let e=a.find(i=>i.id===selected)||a[0];return `${w>650&&['Torino','Roma','Firenze','Venezia'].includes(e.loc)?'<span class="city" style="left:'+x+'px;top:'+(y-44)+'px">'+e.loc+'</span>':''}<button class="pin ${e.id===selected?'chosen':''}" style="top:${y}px;left:${x}px;background:${colors[e.cat]}" aria-label="${a.map(i=>i.loc+' · '+i.title).join(', ')}" title="${a.map(i=>i.loc+' · '+i.title).join(' · ')}" onclick="cluster([${a.map(i=>i.id)}])">${icon(symbols[e.cat])}${a.length>1?'<b>'+a.length+'</b>':''}</button>`}).join('')
  $('.credit').textContent='31 XII '+year+' · '+(year>=1920&&year<1947?'Historical Basemaps':'ISTAT / DEMOPAST')+' · NE'
- $('#national').innerHTML=out.length?`<button onclick="cluster([${out.map(i=>i.id)}])">${icon('Globe')} Portata nazionale · ${out.length}</button>`:''
+ $('#national').innerHTML=out.length?`<button onclick="cluster([${out.map(i=>i.id)}])">${icon('Globe')} Portata nazionale <span>${out.length}</span></button>`:''
 }
 function cluster(ids){if(ids.length==1)return pick(ids[0]);popup('Scegli un evento',ids.map(id=>row(all[id])).join(''))}
 function setupMap(){
